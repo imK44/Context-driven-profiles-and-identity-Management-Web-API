@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Context-Driven Profiles and Identity Management API</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: #f5f5f5;
+            color: #333;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: normal;
+        }
+
+        .main-container {
+            display: flex;
+            flex: 1;
+            height: calc(100vh - 60px);
+            overflow: hidden;
+        }
+
+        /* Left Block - API Methods */
+        .api-block {
+            width: 300px;
+            padding: 20px;
+            background: #fff;
+            border-right: 1px solid #ddd;
+            overflow: hidden;
+        }
+
+        .api-block h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 14px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        .api-method {
+            padding: 6px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .api-method:last-child {
+            border-bottom: none;
+        }
+
+        .api-method h3 {
+            color: #333;
+            font-size: 12px;
+            margin-bottom: 3px;
+            font-weight: normal;
+        }
+
+        .api-method p {
+            color: #666;
+            font-size: 10px;
+            margin-bottom: 2px;
+            margin-left: 15px;
+        }
+
+        /* Middle Block - User Interface */
+        .ui-block {
+            flex: 1;
+            padding: 20px;
+            background: #fff;
+            border-right: 1px solid #ddd;
+            overflow: hidden;
+        }
+
+        .ui-block h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: normal;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 13px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #999;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            background: #f5f5f5;
+            color: #333;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 13px;
+            font-weight: normal;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .link {
+            color: #333;
+            text-decoration: underline;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .error {
+            background: #fff;
+            color: #c33;
+            padding: 8px;
+            border: 1px solid #c33;
+            margin-bottom: 15px;
+        }
+
+        .success {
+            background: #fff;
+            color: #363;
+            padding: 8px;
+            border: 1px solid #363;
+            margin-bottom: 15px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .profile-info {
+            text-align: left;
+            padding: 0;
+            margin-top: 0;
+            position: relative;
+        }
+
+        .profile-info h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .profile-info p {
+            margin-bottom: 5px;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .profile-info strong {
+            color: #333;
+        }
+
+        .profile-info .links {
+            position: absolute;
+            top: 0;
+            right: 0;
+            margin: 0;
+        }
+
+        .profile-info ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .profile-info li {
+            margin-bottom: 5px;
+            font-size: 12px;
+        }
+
+        .profile-info li a {
+            color: #333;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .search-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .search-section input {
+            width: 200px;
+            padding: 5px 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+
+        .form-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .form-section h4 {
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 3px;
+            font-size: 11px;
+            color: #666;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            max-width: 300px;
+            padding: 5px 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+
+        .form-group textarea {
+            height: 60px;
+            resize: vertical;
+        }
+
+        .form-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        .btn-small {
+            padding: 4px 8px;
+            font-size: 11px;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        .action-buttons {
+            margin-top: 10px;
+        }
+
+        .action-buttons .btn {
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        .list-item {
+            padding: 8px;
+            border: 1px solid #ddd;
+            margin-bottom: 5px;
+            border-radius: 3px;
+            background: #f9f9f9;
+        }
+
+        .list-item h5 {
+            margin: 0 0 5px 0;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .list-item p {
+            margin: 2px 0;
+            font-size: 11px;
+            color: #666;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-accepted { background: #d4edda; color: #155724; }
+        .status-rejected { background: #f8d7da; color: #721c24; }
+        .status-blocked { background: #f5c6cb; color: #721c24; }
+        .status-active { background: #d1ecf1; color: #0c5460; }
+        .status-completed { background: #d4edda; color: #155724; }
+        .status-denied { background: #f8d7da; color: #721c24; }
+
+        .filter-tabs {
+            margin-bottom: 10px;
+        }
+
+        .filter-tabs .btn {
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Right Block - API Log */
+        .log-block {
+            width: 350px;
+            padding: 20px;
+            background: #2c3e50;
+            color: #ecf0f1;
+            overflow-y: auto;
+            height: 100%;
+        }
+
+        .log-block h2 {
+            color: #ecf0f1;
+            margin-bottom: 10px;
+            font-size: 14px;
+            border-bottom: 1px solid #34495e;
+            padding-bottom: 5px;
+        }
+
+        .log-entry {
+            background: #34495e;
+            padding: 6px;
+            margin-bottom: 6px;
+            border-radius: 2px;
+            font-family: 'Courier New', monospace;
+            font-size: 9px;
+        }
+
+        .log-method {
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        .log-url {
+            color: #e74c3c;
+        }
+
+        .log-status {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+
+        .log-body {
+            color: #f39c12;
+            margin-top: 3px;
+            white-space: pre-wrap;
+            font-size: 8px;
+        }
+
+        .method-badge {
+            display: inline-block;
+            background: #333;
+            color: white;
+            padding: 1px 4px;
+            border-radius: 2px;
+            font-size: 8px;
+            font-weight: normal;
+            margin-right: 4px;
+        }
+
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                overflow: auto;
+            }
+            
+            .main-container {
+                flex-direction: column;
+                height: auto;
+                overflow: visible;
+            }
+            
+            .api-block, .log-block {
+                width: 100%;
+                height: auto;
+                overflow: visible;
+            }
+            
+            .ui-block {
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Context-Driven Profiles and Identity Management API</h1>
+    </div>
+
+    <div class="main-container">
+        <!-- Left Block - API Methods -->
+        <div class="api-block">
+            <h2>API Methods</h2>
+            <div id="apiMethodsContainer">
+                <!-- API methods will be dynamically loaded here -->
+            </div>
+        </div>
+
+        <!-- Middle Block - User Interface -->
+        <div class="ui-block">
+            <h2>User Interface</h2>
+            
+            <div class="form-container">
+                <!-- Login Form -->
+                <div id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" placeholder="Enter your username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" placeholder="Enter your password">
+                    </div>
+                    
+                    <button class="btn" onclick="login()">Sign In</button>
+                    
+                    <div class="links">
+                        <a class="link" onclick="showRegister()">register</a>
+                        <a class="link" onclick="showLogin()">login</a>
+                    </div>
+                    
+                    <div id="loginError" class="error hidden"></div>
+                </div>
+
+                <!-- Register Form -->
+                <div id="registerForm" class="hidden">
+                    <div class="form-group">
+                        <label for="regUsername">Username:</label>
+                        <input type="text" id="regUsername" placeholder="Choose a username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regPassword">Password:</label>
+                        <input type="password" id="regPassword" placeholder="Create a password">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regEmail">Email:</label>
+                        <input type="email" id="regEmail" placeholder="Enter your email">
+                    </div>
+                    
+                    <button class="btn" onclick="register()">Create Account</button>
+                    
+                    <div class="links">
+                        <a class="link" onclick="showLogin()">login</a>
+                        <a class="link" onclick="showRegister()">register</a>
+                    </div>
+                    
+                    <div id="registerError" class="error hidden"></div>
+                </div>
+
+                <!-- Dashboard -->
+                <div id="dashboard" class="hidden">
+                    <div id="profileInfo" class="profile-info">
+                        <h3>Your Profile</h3>
+                        <p><strong>Username:</strong> <span id="profileUsername">-</span></p>
+                        <p><strong>Email:</strong> <span id="profileEmail">-</span></p>
+                        <p><strong>Profiles:</strong> <a class="link" onclick="loadProfiles()"><span id="profileCount">-</span></a></p>
+                        <p><strong>Connections:</strong> <span id="connectionCount">-</span></p>
+                    </div>
+                    
+                    <div class="links">
+                        <a class="link" onclick="logout()">logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Block - API Log -->
+        <div class="log-block">
+            <h2>API Log - Live Requests</h2>
+            <div id="apiLog">
+                <div class="log-entry">
+                    <span class="log-method">[INFO]</span> Ready to track API calls...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://127.0.0.1:8000';
+        let authToken = localStorage.getItem('authToken');
+
+        // API Logging function - full list with recent at top
+        function logApiCall(method, url, status, body = null, response = null) {
+            const logContainer = document.getElementById('apiLog');
+            const timestamp = new Date().toLocaleTimeString();
+            
+            let logContent = `<span class="log-method">[${timestamp}]</span> `;
+            logContent += `<span class="log-method">${method}</span> `;
+            logContent += `<span class="log-url">${url}</span> `;
+            logContent += `<span class="log-status">${status}</span>`;
+            
+            if (body) {
+                logContent += `<div class="log-body">Request Body: ${JSON.stringify(body, null, 2)}</div>`;
+            }
+            
+            if (response) {
+                logContent += `<div class="log-body">Response: ${JSON.stringify(response, null, 2)}</div>`;
+            }
+            
+            // Create new log entry
+            const newLogEntry = document.createElement('div');
+            newLogEntry.className = 'log-entry';
+            newLogEntry.innerHTML = logContent;
+            
+            // Insert at the top (most recent first)
+            logContainer.insertBefore(newLogEntry, logContainer.firstChild);
+            
+            // Keep only last 15 entries to prevent memory issues
+            while (logContainer.children.length > 15) {
+                logContainer.removeChild(logContainer.lastChild);
+            }
+        }
+
+        // Update API methods based on user state and current view
+        function updateApiMethods(isLoggedIn = false, currentView = 'profile') {
+            const apiMethodsContainer = document.getElementById('apiMethodsContainer');
+            
+            if (!isLoggedIn) {
+                apiMethodsContainer.innerHTML = `
+                    <div class="api-method">
+                        <h3>/api/token/</h3>
+                        <p><span class="method-badge">POST</span> Authenticate user and get JWT token</p>
+                        <p>Body: username, password</p>
+                    </div>
+
+                    <div class="api-method">
+                        <h3>/api/register/</h3>
+                        <p><span class="method-badge">POST</span> Create new user account</p>
+                        <p>Body: username, password, email</p>
+                    </div>
+
+                    <div class="api-method">
+                        <h3>/api/token/refresh/</h3>
+                        <p><span class="method-badge">POST</span> Refresh JWT token</p>
+                        <p>Body: refresh token</p>
+                    </div>
+                `;
+            } else if (currentView === 'profiles') {
+                apiMethodsContainer.innerHTML = `
+                    <div class="api-method">
+                        <h3>/api/me/profiles/</h3>
+                        <p><span class="method-badge">GET</span> List user's profiles</p>
+                        <p><span class="method-badge">POST</span> Create new profile</p>
+                        <p>Auth: Bearer token required</p>
+                    </div>
+
+                    <div class="api-method">
+                        <h3>/api/me/profiles/{id}/</h3>
+                        <p><span class="method-badge">GET</span> Get specific profile</p>
+                        <p><span class="method-badge">PATCH</span> Update profile</p>
+                        <p><span class="method-badge">DELETE</span> Delete profile</p>
+                        <p>Auth: Bearer token required</p>
+                    </div>
+
+                    <div class="api-method">
+                        <h3>/api/me/profiles/{id}/connections/</h3>
+                        <p><span class="method-badge">GET</span> Get profile connections</p>
+                        <p><span class="method-badge">POST</span> Create connection</p>
+                        <p>Auth: Bearer token required</p>
+                    </div>
+
+                    <div class="api-method">
+                        <h3>/api/me/profiles/{id}/connections/{connection_id}/</h3>
+                        <p><span class="method-badge">GET</span> Get specific connection</p>
+                        <p><span class="method-badge">PATCH</span> Update connection status</p>
+                        <p><span class="method-badge">DELETE</span> Delete connection</p>
+                        <p>Auth: Bearer token required</p>
+                    </div>
+
+                    <div class="api-method">
+                        <h3>/api/me/profiles/{id}/visibility/</h3>
+                        <p><span class="method-badge">GET</span> Get visibility rules</p>
+                        <p><span class="method-badge">POST</span> Create visibility rule</p>
+                        <p>Auth: Bearer token required</p>
+                    </div>
+
+                    <div class="api-method">
+                        <h3>/api/me/profiles/{id}/information-requests/</h3>
+                        <p><span class="method-badge">GET</span> Get information requests</p>
+                        <p><span class="method-badge">POST</span> Create information request</p>
+                        <p>Auth: Bearer token required</p>
+                    </div>
+                `;
+            } else {
+                apiMethodsContainer.innerHTML = `
+                    <div class="api-method">
+                        <h3>/api/me/</h3>
+                        <p><span class="method-badge">GET</span> Get current user info</p>
+                        <p>Auth: Bearer token required</p>
+                    </div>
+
+                    <div class="api-method">
+                        <h3>/api/me/profiles/</h3>
+                        <p><span class="method-badge">GET</span> List user's profiles</p>
+                        <p><span class="method-badge">POST</span> Create new profile</p>
+                        <p>Auth: Bearer token required</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Show login form
+        function showLogin() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('dashboard').classList.add('hidden');
+            updateApiMethods(false);
+        }
+
+        // Show register form
+        function showRegister() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+            document.getElementById('dashboard').classList.add('hidden');
+            updateApiMethods(false);
+        }
+
+        // Show dashboard
+        function showDashboard() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            updateApiMethods(true);
+        }
+
+        // Login function
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('loginError');
+
+            if (!username || !password) {
+                errorDiv.textContent = 'Please enter both username and password';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            const requestBody = { username, password };
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/token/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+
+                const data = await response.json();
+                
+                // Log the API call
+                logApiCall('POST', '/api/token/', response.status, requestBody, data);
+
+                if (response.ok) {
+                    authToken = data.access;
+                    localStorage.setItem('authToken', authToken);
+                    await loadDashboard();
+                    showDashboard();
+                } else {
+                    errorDiv.textContent = data.detail || 'Login failed';
+                    errorDiv.classList.remove('hidden');
+                }
+            } catch (error) {
+                logApiCall('POST', '/api/token/', 'ERROR', requestBody, { error: error.message });
+                errorDiv.textContent = 'Network error. Please check your connection.';
+                errorDiv.classList.remove('hidden');
+            }
+        }
+
+        // Register function
+        async function register() {
+            const username = document.getElementById('regUsername').value;
+            const password = document.getElementById('regPassword').value;
+            const email = document.getElementById('regEmail').value;
+            const errorDiv = document.getElementById('registerError');
+
+            if (!username || !password || !email) {
+                errorDiv.textContent = 'Please fill in all fields';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            const requestBody = { username, password, email };
+
+            try {
+                const response = await fetch(`${API_BASE}/api/register/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+
+                const data = await response.json();
+                
+                // Log the API call
+                logApiCall('POST', '/api/register/', response.status, requestBody, data);
+
+                if (response.ok) {
+                    authToken = data.access;
+                    localStorage.setItem('authToken', authToken);
+                    await loadDashboard();
+                    showDashboard();
+                } else {
+                    errorDiv.textContent = data.username?.[0] || data.email?.[0] || data.detail || 'Registration failed';
+                    errorDiv.classList.remove('hidden');
+                }
+            } catch (error) {
+                logApiCall('POST', '/api/register/', 'ERROR', requestBody, { error: error.message });
+                errorDiv.textContent = 'Network error. Please check your connection.';
+                errorDiv.classList.remove('hidden');
+            }
+        }
+
+        // Load dashboard data
+        async function loadDashboard() {
+            if (!authToken) return;
+
+            try {
+                // Load user info with profile and connection counts
+                const userResponse = await fetch(`${API_BASE}/api/me/`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const userData = await userResponse.json();
+                logApiCall('GET', '/api/me/', userResponse.status, null, userData);
+
+                if (userResponse.ok) {
+                    // Restore the original profile info structure
+                    document.getElementById('profileInfo').innerHTML = `
+                        <h3>Your Profile</h3>
+                        <p><strong>Username:</strong> <span id="profileUsername">${userData.username || '-'}</span></p>
+                        <p><strong>Email:</strong> <span id="profileEmail">${userData.email || '-'}</span></p>
+                        <p><strong>Profiles:</strong> <a class="link" onclick="loadProfiles()"><span id="profileCount">${userData.profile_count || 0}</span></a></p>
+                        <p><strong>Connections:</strong> <span id="connectionCount">${userData.total_connections || 0}</span></p>
+                        
+                        <div class="search-section">
+                            <label>Search Public Profiles:</label> 
+                            <input type="text" id="profileSearchInput" placeholder="Search profiles...">
+                            <button class="btn btn-small" onclick="searchPublicProfiles()">Search</button>
+                        </div>
+                    `;
+                    
+                    // Reset API methods to main profile view
+                    updateApiMethods(true, 'profile');
+                }
+            } catch (error) {
+                logApiCall('GET', '/api/me/', 'ERROR', null, { error: error.message });
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        // Load profiles function
+        async function loadProfiles() {
+            if (!authToken) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/me/profiles/`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+                logApiCall('GET', '/api/me/profiles/', response.status, null, data);
+
+                if (response.ok) {
+                    // Display profiles in a simple list
+                    const profiles = data.results || data;
+                    let profilesHtml = '<h3>Your Profiles</h3>';
+                    
+                    if (profiles.length === 0) {
+                        profilesHtml += '<p>No profiles found.</p>';
+                    } else {
+                        profilesHtml += '<ul>';
+                        profiles.forEach(profile => {
+                            profilesHtml += `<li><a onclick="viewProfile(${profile.id})"><strong>${profile.name}</strong> (@${profile.username}) - ID: ${profile.public_id}</a></li>`;
+                        });
+                        profilesHtml += '</ul>';
+                    }
+                    
+                    // Add profile creation form
+                    profilesHtml += `
+                        <div class="form-section">
+                            <h4>Create New Profile</h4>
+                            <div class="form-group">
+                                <label>Profile Name:</label>
+                                <input type="text" id="newProfileName" placeholder="e.g., Work Profile, Dating Profile">
+                            </div>
+                            <div class="form-group">
+                                <label>Username:</label>
+                                <input type="text" id="newProfileUsername" placeholder="e.g., john_work">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="newProfileDefault"> Set as default profile
+                                </label>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-small" onclick="createProfile()">Create Profile</button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Add search section
+                    profilesHtml += `
+                        <div class="search-section">
+                            <label>Search:</label> <input type="text" placeholder="Search profiles..." onkeyup="searchProfiles(this.value)">
+                        </div>
+                    `;
+                    
+                    // Replace the profile info with profiles list
+                    document.getElementById('profileInfo').innerHTML = profilesHtml + 
+                        '<div class="links"><a class="link" onclick="loadDashboard()">← back</a> | <a class="link" onclick="logout()">logout</a></div>';
+                    
+                    // Update API methods to show profiles-related endpoints
+                    updateApiMethods(true, 'profiles');
+                }
+            } catch (error) {
+                logApiCall('GET', '/api/me/profiles/', 'ERROR', null, { error: error.message });
+                console.error('Error loading profiles:', error);
+            }
+        }
+
+        // Create profile function
+        async function createProfile() {
+            if (!authToken) return;
+
+            const name = document.getElementById('newProfileName').value.trim();
+            const username = document.getElementById('newProfileUsername').value.trim();
+            const isDefault = document.getElementById('newProfileDefault').checked;
+
+            if (!name || !username) {
+                alert('Please fill in both name and username');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/me/profiles/`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        username: username,
+                        is_default: isDefault
+                    })
+                });
+
+                const data = await response.json();
+                logApiCall('POST', '/api/me/profiles/', response.status, { name, username, is_default: isDefault }, data);
+
+                if (response.ok) {
+                    // Clear form
+                    document.getElementById('newProfileName').value = '';
+                    document.getElementById('newProfileUsername').value = '';
+                    document.getElementById('newProfileDefault').checked = false;
+                    
+                    // Reload profiles
+                    loadProfiles();
+                } else {
+                    alert('Error creating profile: ' + (data.detail || JSON.stringify(data)));
+                }
+            } catch (error) {
+                logApiCall('POST', '/api/me/profiles/', 'ERROR', { name, username, is_default: isDefault }, { error: error.message });
+                console.error('Error creating profile:', error);
+                alert('Error creating profile: ' + error.message);
+            }
+        }
+
+        // View specific profile function
+        async function viewProfile(profileId) {
+            if (!authToken) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/me/profiles/${profileId}/`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+                logApiCall('GET', `/api/me/profiles/${profileId}/`, response.status, null, data);
+
+                if (response.ok) {
+                    let profileHtml = `
+                        <h3>Profile Details</h3>
+                        <div class="list-item">
+                            <h5>${data.name}</h5>
+                            <p><strong>Username:</strong> @${data.username}</p>
+                            <p><strong>Public ID:</strong> ${data.public_id}</p>
+                            <p><strong>Default:</strong> ${data.is_default ? 'Yes' : 'No'}</p>
+                            <p><strong>Created:</strong> ${new Date(data.created_at).toLocaleDateString()}</p>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h4>Edit Profile</h4>
+                            <div class="form-group">
+                                <label>Profile Name:</label>
+                                <input type="text" id="editProfileName" value="${data.name}">
+                            </div>
+                            <div class="form-group">
+                                <label>Username:</label>
+                                <input type="text" id="editProfileUsername" value="${data.username}">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="editProfileDefault" ${data.is_default ? 'checked' : ''}> Set as default profile
+                                </label>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-small" onclick="updateProfile(${profileId})">Update Profile</button>
+                                <button class="btn btn-small" onclick="deleteProfile(${profileId})" style="background: #f8d7da; color: #721c24;">Delete Profile</button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h4>Profile Actions</h4>
+                            <div class="action-buttons">
+                                <button class="btn btn-small" onclick="viewConnections(${profileId})">View Connections</button>
+                                <button class="btn btn-small" onclick="viewVisibility(${profileId})">View Visibility Rules</button>
+                                <button class="btn btn-small" onclick="viewInformationRequests(${profileId})">View Information Requests</button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    document.getElementById('profileInfo').innerHTML = profileHtml + 
+                        '<div class="links"><a class="link" onclick="loadProfiles()">← back to profiles</a> | <a class="link" onclick="logout()">logout</a></div>';
+                }
+            } catch (error) {
+                logApiCall('GET', `/api/me/profiles/${profileId}/`, 'ERROR', null, { error: error.message });
+                console.error('Error loading profile:', error);
+            }
+        }
+
+        // Update profile function
+        async function updateProfile(profileId) {
+            if (!authToken) return;
+
+            const name = document.getElementById('editProfileName').value.trim();
+            const username = document.getElementById('editProfileUsername').value.trim();
+            const isDefault = document.getElementById('editProfileDefault').checked;
+
+            if (!name || !username) {
+                alert('Please fill in both name and username');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/me/profiles/${profileId}/`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        username: username,
+                        is_default: isDefault
+                    })
+                });
+
+                const data = await response.json();
+                logApiCall('PATCH', `/api/me/profiles/${profileId}/`, response.status, { name, username, is_default: isDefault }, data);
+
+                if (response.ok) {
+                    // Reload profile view
+                    viewProfile(profileId);
+                } else {
+                    alert('Error updating profile: ' + (data.detail || JSON.stringify(data)));
+                }
+            } catch (error) {
+                logApiCall('PATCH', `/api/me/profiles/${profileId}/`, 'ERROR', { name, username, is_default: isDefault }, { error: error.message });
+                console.error('Error updating profile:', error);
+                alert('Error updating profile: ' + error.message);
+            }
+        }
+
+        // Delete profile function
+        async function deleteProfile(profileId) {
+            if (!authToken) return;
+
+            if (!confirm('Are you sure you want to delete this profile? This action cannot be undone.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/me/profiles/${profileId}/`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                logApiCall('DELETE', `/api/me/profiles/${profileId}/`, response.status, null, null);
+
+                if (response.ok) {
+                    // Go back to profiles list
+                    loadProfiles();
+                } else {
+                    const data = await response.json();
+                    alert('Error deleting profile: ' + (data.detail || JSON.stringify(data)));
+                }
+            } catch (error) {
+                logApiCall('DELETE', `/api/me/profiles/${profileId}/`, 'ERROR', null, { error: error.message });
+                console.error('Error deleting profile:', error);
+                alert('Error deleting profile: ' + error.message);
+            }
+        }
+
+        // View connections function
+        async function viewConnections(profileId) {
+            if (!authToken) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/me/profiles/${profileId}/connections/`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+                logApiCall('GET', `/api/me/profiles/${profileId}/connections/`, response.status, null, data);
+
+                if (response.ok) {
+                    let connectionsHtml = `
+                        <h3>Profile Connections</h3>
+                        <div class="filter-tabs">
+                            <button class="btn btn-small" onclick="filterConnections(${profileId}, 'all')">All</button>
+                            <button class="btn btn-small" onclick="filterConnections(${profileId}, 'incoming')">Incoming</button>
+                            <button class="btn btn-small" onclick="filterConnections(${profileId}, 'outgoing')">Outgoing</button>
+                            <button class="btn btn-small" onclick="filterConnections(${profileId}, 'accepted')">Accepted</button>
+                            <button class="btn btn-small" onclick="filterConnections(${profileId}, 'pending')">Pending</button>
+                            <button class="btn btn-small" onclick="filterConnections(${profileId}, 'rejected')">Rejected</button>
+                            <button class="btn btn-small" onclick="filterConnections(${profileId}, 'blocked')">Blocked</button>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h4>Send Connection Request</h4>
+                            <div class="form-group">
+                                <label>Target Profile (Username or Public ID):</label>
+                                <input type="text" id="connectionTarget" placeholder="e.g., john_work or AbC123XyZ">
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-small" onclick="sendConnectionRequest(${profileId})">Send Request</button>
+                            </div>
+                        </div>
+                        
+                        <div id="connectionsList">
+                            <!-- Connections will be loaded here -->
+                        </div>
+                    `;
+                    
+                    document.getElementById('profileInfo').innerHTML = connectionsHtml + 
+                        '<div class="links"><a class="link" onclick="viewProfile(' + profileId + ')">← back to profile</a> | <a class="link" onclick="logout()">logout</a></div>';
+                    
+                    // Load connections
+                    loadConnectionsList(profileId, 'all');
+                }
+            } catch (error) {
+                logApiCall('GET', `/api/me/profiles/${profileId}/connections/`, 'ERROR', null, { error: error.message });
+                console.error('Error loading connections:', error);
+            }
+        }
+
+        // Search profiles function
+        function searchProfiles(query) {
+            const profiles = document.querySelectorAll('.profile-info li');
+            profiles.forEach(profile => {
+                const text = profile.textContent.toLowerCase();
+                if (text.includes(query.toLowerCase())) {
+                    profile.style.display = 'block';
+                } else {
+                    profile.style.display = 'none';
+                }
+            });
+        }
+
+        // Load connections list function
+        async function loadConnectionsList(profileId, filter = 'all') {
+            if (!authToken) return;
+
+            try {
+                let url = `${API_BASE}/api/me/profiles/${profileId}/connections/`;
+                if (filter !== 'all') {
+                    url += `${filter}/`;
+                }
+
+                const response = await fetch(url, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+                logApiCall('GET', url, response.status, null, data);
+
+                if (response.ok) {
+                    const connections = data.results || data;
+                    let connectionsHtml = '<h4>Connections</h4>';
+                    
+                    if (connections.length === 0) {
+                        connectionsHtml += '<p>No connections found.</p>';
+                    } else {
+                        connections.forEach(connection => {
+                            const statusClass = `status-${connection.status}`;
+                            connectionsHtml += `
+                                <div class="list-item">
+                                    <h5>${connection.to_profile_name || connection.from_profile_name}</h5>
+                                    <p><strong>Username:</strong> @${connection.to_profile_username || connection.from_profile_username}</p>
+                                    <p><strong>Status:</strong> <span class="status-badge ${statusClass}">${connection.status}</span></p>
+                                    <p><strong>Created:</strong> ${new Date(connection.created_at).toLocaleDateString()}</p>
+                                    <div class="action-buttons">
+                                        ${connection.status === 'pending' && connection.from_profile === profileId ? 
+                                            '<button class="btn btn-small" onclick="updateConnectionStatus(' + connection.id + ', \'accepted\')">Accept</button>' +
+                                            '<button class="btn btn-small" onclick="updateConnectionStatus(' + connection.id + ', \'rejected\')">Reject</button>' +
+                                            '<button class="btn btn-small" onclick="updateConnectionStatus(' + connection.id + ', \'blocked\')">Block</button>' : ''
+                                        }
+                                        ${connection.status !== 'blocked' ? 
+                                            '<button class="btn btn-small" onclick="deleteConnection(' + connection.id + ')" style="background: #f8d7da; color: #721c24;">Delete</button>' : ''
+                                        }
+                                    </div>
+                                </div>
+                            `;
+                        });
+                    }
+                    
+                    document.getElementById('connectionsList').innerHTML = connectionsHtml;
+                }
+            } catch (error) {
+                logApiCall('GET', url, 'ERROR', null, { error: error.message });
+                console.error('Error loading connections:', error);
+            }
+        }
+
+        // Filter connections function
+        function filterConnections(profileId, filter) {
+            loadConnectionsList(profileId, filter);
+        }
+
+        // Send connection request function
+        async function sendConnectionRequest(profileId) {
+            if (!authToken) return;
+
+            const target = document.getElementById('connectionTarget').value.trim();
+            if (!target) {
+                alert('Please enter a target profile');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/me/profiles/${profileId}/connections/`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        to_profile: target
+                    })
+                });
+
+                const data = await response.json();
+                logApiCall('POST', `/api/me/profiles/${profileId}/connections/`, response.status, { to_profile: target }, data);
+
+                if (response.ok) {
+                    document.getElementById('connectionTarget').value = '';
+                    loadConnectionsList(profileId, 'all');
+                } else {
+                    alert('Error sending connection request: ' + (data.detail || JSON.stringify(data)));
+                }
+            } catch (error) {
+                logApiCall('POST', `/api/me/profiles/${profileId}/connections/`, 'ERROR', { to_profile: target }, { error: error.message });
+                console.error('Error sending connection request:', error);
+                alert('Error sending connection request: ' + error.message);
+            }
+        }
+
+        // Update connection status function
+        async function updateConnectionStatus(connectionId, status) {
+            if (!authToken) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/me/connections/${connectionId}/`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        status: status
+                    })
+                });
+
+                const data = await response.json();
+                logApiCall('PATCH', `/api/me/connections/${connectionId}/`, response.status, { status }, data);
+
+                if (response.ok) {
+                    // Reload connections
+                    const profileId = getCurrentProfileId();
+                    if (profileId) {
+                        loadConnectionsList(profileId, 'all');
+                    }
+                } else {
+                    alert('Error updating connection status: ' + (data.detail || JSON.stringify(data)));
+                }
+            } catch (error) {
+                logApiCall('PATCH', `/api/me/connections/${connectionId}/`, 'ERROR', { status }, { error: error.message });
+                console.error('Error updating connection status:', error);
+                alert('Error updating connection status: ' + error.message);
+            }
+        }
+
+        // Delete connection function
+        async function deleteConnection(connectionId) {
+            if (!authToken) return;
+
+            if (!confirm('Are you sure you want to delete this connection?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/me/connections/${connectionId}/`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                logApiCall('DELETE', `/api/me/connections/${connectionId}/`, response.status, null, null);
+
+                if (response.ok) {
+                    // Reload connections
+                    const profileId = getCurrentProfileId();
+                    if (profileId) {
+                        loadConnectionsList(profileId, 'all');
+                    }
+                } else {
+                    const data = await response.json();
+                    alert('Error deleting connection: ' + (data.detail || JSON.stringify(data)));
+                }
+            } catch (error) {
+                logApiCall('DELETE', `/api/me/connections/${connectionId}/`, 'ERROR', null, { error: error.message });
+                console.error('Error deleting connection:', error);
+                alert('Error deleting connection: ' + error.message);
+            }
+        }
+
+        // Get current profile ID from URL or context
+        function getCurrentProfileId() {
+            // This is a simple implementation - in a real app you'd track this better
+            const profileInfo = document.getElementById('profileInfo');
+            const links = profileInfo.querySelectorAll('a[onclick*="viewProfile"]');
+            if (links.length > 0) {
+                const onclick = links[0].getAttribute('onclick');
+                const match = onclick.match(/viewProfile\((\d+)\)/);
+                return match ? parseInt(match[1]) : null;
+            }
+            return null;
+        }
+
+        // Logout function
+        function logout() {
+            authToken = null;
+            localStorage.removeItem('authToken');
+            showLogin();
+            logApiCall('LOGOUT', 'local', 'SUCCESS', null, { message: 'User logged out' });
+        }
+
+        // View visibility rules function
+        async function viewVisibility(profileId) {
+            if (!authToken) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/me/profiles/${profileId}/visibility/`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+                logApiCall('GET', `/api/me/profiles/${profileId}/visibility/`, response.status, null, data);
+
+                if (response.ok) {
+                    let visibilityHtml = `
+                        <h3>Visibility Rules</h3>
+                        
+                        <div class="form-section">
+                            <h4>Create Visibility Rule</h4>
+                            <div class="form-group">
+                                <label>Viewer Profile (Username or Public ID):</label>
+                                <input type="text" id="visibilityViewer" placeholder="e.g., john_work or AbC123XyZ">
+                            </div>
+                            <div class="form-group">
+                                <label>Attribute Name:</label>
+                                <input type="text" id="visibilityAttribute" placeholder="e.g., phone, email, skills">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="visibilityVisible" checked> Visible to viewer
+                                </label>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-small" onclick="createVisibilityRule(${profileId})">Create Rule</button>
+                            </div>
+                        </div>
+                        
+                        <div id="visibilityList">
+                            <!-- Visibility rules will be loaded here -->
+                        </div>
+                    `;
+                    
+                    document.getElementById('profileInfo').innerHTML = visibilityHtml + 
+                        '<div class="links"><a class="link" onclick="viewProfile(' + profileId + ')">← back to profile</a> | <a class="link" onclick="logout()">logout</a></div>';
+                    
+                    // Load visibility rules
+                    loadVisibilityRules(profileId);
+                }
+            } catch (error) {
+                logApiCall('GET', `/api/me/profiles/${profileId}/visibility/`, 'ERROR', null, { error: error.message });
+                console.error('Error loading visibility rules:', error);
+            }
+        }
+
+        // Load visibility rules function
+        async function loadVisibilityRules(profileId) {
+            if (!authToken) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/me/profiles/${profileId}/visibility/`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+                logApiCall('GET', `/api/me/profiles/${profileId}/visibility/`, response.status, null, data);
+
+                if (response.ok) {
+                    const rules = data.results || data;
+                    let rulesHtml = '<h4>Current Rules</h4>';
+                    
+                    if (rules.length === 0) {
+                        rulesHtml += '<p>No visibility rules found.</p>';
+                    } else {
+                        rules.forEach(rule => {
+                            rulesHtml += `
+                                <div class="list-item">
+                                    <h5>${rule.viewer_profile_username}</h5>
+                                    <p><strong>Attribute:</strong> ${rule.attribute_name}</p>
+                                    <p><strong>Visible:</strong> ${rule.is_visible ? 'Yes' : 'No'}</p>
+                                    <p><strong>Created:</strong> ${new Date(rule.created_at).toLocaleDateString()}</p>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-small" onclick="updateVisibilityRule(${rule.id}, ${!rule.is_visible})">Toggle Visibility</button>
+                                        <button class="btn btn-small" onclick="deleteVisibilityRule(${rule.id})" style="background: #f8d7da; color: #721c24;">Delete</button>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                    }
+                    
+                    document.getElementById('visibilityList').innerHTML = rulesHtml;
+                }
+            } catch (error) {
+                logApiCall('GET', `/api/me/profiles/${profileId}/visibility/`, 'ERROR', null, { error: error.message });
+                console.error('Error loading visibility rules:', error);
+            }
+        }
+
+        // Create visibility rule function
+        async function createVisibilityRule(profileId) {
+            if (!authToken) return;
+
+            const viewer = document.getElementById('visibilityViewer').value.trim();
+            const attribute = document.getElementById('visibilityAttribute').value.trim();
+            const isVisible = document.getElementById('visibilityVisible').checked;
+
+            if (!viewer || !attribute) {
+                alert('Please fill in both viewer and attribute');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/me/profiles/${profileId}/visibility/`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        viewer_profile_public_id: viewer,
+                        attribute_name: attribute,
+                        is_visible: isVisible
+                    })
+                });
+
+                const data = await response.json();
+                logApiCall('POST', `/api/me/profiles/${profileId}/visibility/`, response.status, { viewer_profile_public_id: viewer, attribute_name: attribute, is_visible: isVisible }, data);
+
+                if (response.ok) {
+                    // Clear form
+                    document.getElementById('visibilityViewer').value = '';
+                    document.getElementById('visibilityAttribute').value = '';
+                    document.getElementById('visibilityVisible').checked = true;
+                    
+                    // Reload rules
+                    loadVisibilityRules(profileId);
+                } else {
+                    alert('Error creating visibility rule: ' + (data.detail || JSON.stringify(data)));
+                }
+            } catch (error) {
+                logApiCall('POST', `/api/me/profiles/${profileId}/visibility/`, 'ERROR', { viewer_profile_public_id: viewer, attribute_name: attribute, is_visible: isVisible }, { error: error.message });
+                console.error('Error creating visibility rule:', error);
+                alert('Error creating visibility rule: ' + error.message);
+            }
+        }
+
+        // Update visibility rule function
+        async function updateVisibilityRule(ruleId, isVisible) {
+            if (!authToken) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/me/visibility/${ruleId}/`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        is_visible: isVisible
+                    })
+                });
+
+                const data = await response.json();
+                logApiCall('PATCH', `/api/me/visibility/${ruleId}/`, response.status, { is_visible: isVisible }, data);
+
+                if (response.ok) {
+                    // Reload visibility rules
+                    const profileId = getCurrentProfileId();
+                    if (profileId) {
+                        loadVisibilityRules(profileId);
+                    }
+                } else {
+                    alert('Error updating visibility rule: ' + (data.detail || JSON.stringify(data)));
+                }
+            } catch (error) {
+                logApiCall('PATCH', `/api/me/visibility/${ruleId}/`, 'ERROR', { is_visible: isVisible }, { error: error.message });
+                console.error('Error updating visibility rule:', error);
+                alert('Error updating visibility rule: ' + error.message);
+            }
+        }
+
+        // Delete visibility rule function
+        async function deleteVisibilityRule(ruleId) {
+            if (!authToken) return;
+
+            if (!confirm('Are you sure you want to delete this visibility rule?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/me/visibility/${ruleId}/`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                logApiCall('DELETE', `/api/me/visibility/${ruleId}/`, response.status, null, null);
+
+                if (response.ok) {
+                    // Reload visibility rules
+                    const profileId = getCurrentProfileId();
+                    if (profileId) {
+                        loadVisibilityRules(profileId);
+                    }
+                } else {
+                    const data = await response.json();
+                    alert('Error deleting visibility rule: ' + (data.detail || JSON.stringify(data)));
+                }
+            } catch (error) {
+                logApiCall('DELETE', `/api/me/visibility/${ruleId}/`, 'ERROR', null, { error: error.message });
+                console.error('Error deleting visibility rule:', error);
+                alert('Error deleting visibility rule: ' + error.message);
+            }
+        }
+
+        // View information requests function
+        async function viewInformationRequests(profileId) {
+            if (!authToken) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/me/profiles/${profileId}/information-requests/`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+                logApiCall('GET', `/api/me/profiles/${profileId}/information-requests/`, response.status, null, data);
+
+                if (response.ok) {
+                    let requestsHtml = `
+                        <h3>Information Requests</h3>
+                        
+                        <div class="form-section">
+                            <h4>Send Information Request</h4>
+                            <div class="form-group">
+                                <label>Target Profile (Username or Public ID):</label>
+                                <input type="text" id="requestTarget" placeholder="e.g., john_work or AbC123XyZ">
+                            </div>
+                            <div class="form-group">
+                                <label>Requested Attribute:</label>
+                                <input type="text" id="requestAttribute" placeholder="e.g., phone, email, skills">
+                            </div>
+                            <div class="form-group">
+                                <label>Template:</label>
+                                <select id="requestTemplate">
+                                    <option value="custom">Custom Request</option>
+                                    <option value="job_application">Job Application</option>
+                                    <option value="project_collaboration">Project Collaboration</option>
+                                    <option value="business_inquiry">Business Inquiry</option>
+                                    <option value="networking">Networking</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Message:</label>
+                                <textarea id="requestMessage" placeholder="Optional message explaining the request"></textarea>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-small" onclick="sendInformationRequest(${profileId})">Send Request</button>
+                            </div>
+                        </div>
+                        
+                        <div id="requestsList">
+                            <!-- Information requests will be loaded here -->
+                        </div>
+                    `;
+                    
+                    document.getElementById('profileInfo').innerHTML = requestsHtml + 
+                        '<div class="links"><a class="link" onclick="viewProfile(' + profileId + ')">← back to profile</a> | <a class="link" onclick="logout()">logout</a></div>';
+                    
+                    // Load information requests
+                    loadInformationRequests(profileId);
+                }
+            } catch (error) {
+                logApiCall('GET', `/api/me/profiles/${profileId}/information-requests/`, 'ERROR', null, { error: error.message });
+                console.error('Error loading information requests:', error);
+            }
+        }
+
+        // Load information requests function
+        async function loadInformationRequests(profileId) {
+            if (!authToken) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/me/profiles/${profileId}/information-requests/`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+                logApiCall('GET', `/api/me/profiles/${profileId}/information-requests/`, response.status, null, data);
+
+                if (response.ok) {
+                    const requests = data.results || data;
+                    let requestsHtml = '<h4>Current Requests</h4>';
+                    
+                    if (requests.length === 0) {
+                        requestsHtml += '<p>No information requests found.</p>';
+                    } else {
+                        requests.forEach(request => {
+                            const statusClass = `status-${request.status}`;
+                            requestsHtml += `
+                                <div class="list-item">
+                                    <h5>${request.requester_profile_name || request.receiver_profile_name}</h5>
+                                    <p><strong>Attribute:</strong> ${request.requested_attribute}</p>
+                                    <p><strong>Template:</strong> ${request.template}</p>
+                                    <p><strong>Status:</strong> <span class="status-badge ${statusClass}">${request.status}</span></p>
+                                    <p><strong>Message:</strong> ${request.message || 'No message'}</p>
+                                    <p><strong>Created:</strong> ${new Date(request.created_at).toLocaleDateString()}</p>
+                                    ${request.response_data ? `<p><strong>Response:</strong> ${JSON.stringify(request.response_data)}</p>` : ''}
+                                    <div class="action-buttons">
+                                        ${request.status === 'active' && request.receiver_profile === profileId ? 
+                                            '<button class="btn btn-small" onclick="respondToRequest(' + request.id + ', true)">Approve</button>' +
+                                            '<button class="btn btn-small" onclick="respondToRequest(' + request.id + ', false)">Deny</button>' : ''
+                                        }
+                                        ${request.status === 'active' ? 
+                                            '<button class="btn btn-small" onclick="deleteInformationRequest(' + request.id + ')" style="background: #f8d7da; color: #721c24;">Cancel</button>' : ''
+                                        }
+                                    </div>
+                                </div>
+                            `;
+                        });
+                    }
+                    
+                    document.getElementById('requestsList').innerHTML = requestsHtml;
+                }
+            } catch (error) {
+                logApiCall('GET', `/api/me/profiles/${profileId}/information-requests/`, 'ERROR', null, { error: error.message });
+                console.error('Error loading information requests:', error);
+            }
+        }
+
+        // Send information request function
+        async function sendInformationRequest(profileId) {
+            if (!authToken) return;
+
+            const target = document.getElementById('requestTarget').value.trim();
+            const attribute = document.getElementById('requestAttribute').value.trim();
+            const template = document.getElementById('requestTemplate').value;
+            const message = document.getElementById('requestMessage').value.trim();
+
+            if (!target || !attribute) {
+                alert('Please fill in both target and attribute');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/me/profiles/${profileId}/information-requests/`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        receiver_profile: target,
+                        requested_attribute: attribute,
+                        template: template,
+                        message: message
+                    })
+                });
+
+                const data = await response.json();
+                logApiCall('POST', `/api/me/profiles/${profileId}/information-requests/`, response.status, { receiver_profile: target, requested_attribute: attribute, template, message }, data);
+
+                if (response.ok) {
+                    // Clear form
+                    document.getElementById('requestTarget').value = '';
+                    document.getElementById('requestAttribute').value = '';
+                    document.getElementById('requestTemplate').value = 'custom';
+                    document.getElementById('requestMessage').value = '';
+                    
+                    // Reload requests
+                    loadInformationRequests(profileId);
+                } else {
+                    alert('Error sending information request: ' + (data.detail || JSON.stringify(data)));
+                }
+            } catch (error) {
+                logApiCall('POST', `/api/me/profiles/${profileId}/information-requests/`, 'ERROR', { receiver_profile: target, requested_attribute: attribute, template, message }, { error: error.message });
+                console.error('Error sending information request:', error);
+                alert('Error sending information request: ' + error.message);
+            }
+        }
+
+        // Respond to information request function
+        async function respondToRequest(requestId, approved) {
+            if (!authToken) return;
+
+            const responseData = prompt('Enter the information to share (or leave empty to deny):');
+            if (responseData === null) return; // User cancelled
+
+            try {
+                const response = await fetch(`${API_BASE}/api/me/profiles/${getCurrentProfileId()}/information-requests/${requestId}/`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        status: approved ? 'completed' : 'denied',
+                        response_data: responseData ? { value: responseData } : null
+                    })
+                });
+
+                const data = await response.json();
+                logApiCall('PATCH', `/api/me/profiles/${getCurrentProfileId()}/information-requests/${requestId}/`, response.status, { status: approved ? 'completed' : 'denied', response_data: responseData ? { value: responseData } : null }, data);
+
+                if (response.ok) {
+                    // Reload requests
+                    const profileId = getCurrentProfileId();
+                    if (profileId) {
+                        loadInformationRequests(profileId);
+                    }
+                } else {
+                    alert('Error responding to request: ' + (data.detail || JSON.stringify(data)));
+                }
+            } catch (error) {
+                logApiCall('PATCH', `/api/me/profiles/${getCurrentProfileId()}/information-requests/${requestId}/`, 'ERROR', { status: approved ? 'completed' : 'denied', response_data: responseData ? { value: responseData } : null }, { error: error.message });
+                console.error('Error responding to request:', error);
+                alert('Error responding to request: ' + error.message);
+            }
+        }
+
+        // Delete information request function
+        async function deleteInformationRequest(requestId) {
+            if (!authToken) return;
+
+            if (!confirm('Are you sure you want to cancel this information request?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/me/profiles/${getCurrentProfileId()}/information-requests/${requestId}/`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                logApiCall('DELETE', `/api/me/profiles/${getCurrentProfileId()}/information-requests/${requestId}/`, response.status, null, null);
+
+                if (response.ok) {
+                    // Reload requests
+                    const profileId = getCurrentProfileId();
+                    if (profileId) {
+                        loadInformationRequests(profileId);
+                    }
+                } else {
+                    const data = await response.json();
+                    alert('Error deleting information request: ' + (data.detail || JSON.stringify(data)));
+                }
+            } catch (error) {
+                logApiCall('DELETE', `/api/me/profiles/${getCurrentProfileId()}/information-requests/${requestId}/`, 'ERROR', null, { error: error.message });
+                console.error('Error deleting information request:', error);
+                alert('Error deleting information request: ' + error.message);
+            }
+        }
+
+        // Profile search function
+        async function searchPublicProfiles() {
+            if (!authToken) return;
+
+            const query = document.getElementById('profileSearchInput').value.trim();
+            if (!query) {
+                alert('Please enter a search term');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/profiles/search/?q=${encodeURIComponent(query)}`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+                logApiCall('GET', `/api/profiles/search/?q=${encodeURIComponent(query)}`, response.status, null, data);
+
+                if (response.ok) {
+                    const profiles = data.results || data;
+                    let searchHtml = `
+                        <h3>Search Results for "${query}"</h3>
+                        <div class="search-section">
+                            <label>Search:</label> <input type="text" id="profileSearchInput" placeholder="Search profiles..." value="${query}">
+                            <button class="btn btn-small" onclick="searchPublicProfiles()">Search</button>
+                        </div>
+                    `;
+                    
+                    if (profiles.length === 0) {
+                        searchHtml += '<p>No profiles found.</p>';
+                    } else {
+                        profiles.forEach(profile => {
+                            searchHtml += `
+                                <div class="list-item">
+                                    <h5>${profile.name}</h5>
+                                    <p><strong>Username:</strong> @${profile.username}</p>
+                                    <p><strong>Public ID:</strong> ${profile.public_id}</p>
+                                    <p><strong>Created:</strong> ${new Date(profile.created_at).toLocaleDateString()}</p>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-small" onclick="viewPublicProfile(${profile.id})">View Profile</button>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                    }
+                    
+                    document.getElementById('profileInfo').innerHTML = searchHtml + 
+                        '<div class="links"><a class="link" onclick="loadDashboard()">← back to dashboard</a> | <a class="link" onclick="logout()">logout</a></div>';
+                }
+            } catch (error) {
+                logApiCall('GET', `/api/profiles/search/?q=${encodeURIComponent(query)}`, 'ERROR', null, { error: error.message });
+                console.error('Error searching profiles:', error);
+                alert('Error searching profiles: ' + error.message);
+            }
+        }
+
+        // View public profile function
+        async function viewPublicProfile(profileId) {
+            if (!authToken) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/profiles/${profileId}/`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+                logApiCall('GET', `/api/profiles/${profileId}/`, response.status, null, data);
+
+                if (response.ok) {
+                    let profileHtml = `
+                        <h3>Public Profile</h3>
+                        <div class="list-item">
+                            <h5>${data.name}</h5>
+                            <p><strong>Username:</strong> @${data.username}</p>
+                            <p><strong>Public ID:</strong> ${data.public_id}</p>
+                            <p><strong>Created:</strong> ${new Date(data.created_at).toLocaleDateString()}</p>
+                        </div>
+                    `;
+                    
+                    document.getElementById('profileInfo').innerHTML = profileHtml + 
+                        '<div class="links"><a class="link" onclick="loadDashboard()">← back to dashboard</a> | <a class="link" onclick="logout()">logout</a></div>';
+                }
+            } catch (error) {
+                logApiCall('GET', `/api/profiles/${profileId}/`, 'ERROR', null, { error: error.message });
+                console.error('Error loading public profile:', error);
+            }
+        }
+
+        // Check if user is already logged in
+        if (authToken) {
+            loadDashboard().then(() => showDashboard());
+        } else {
+            showLogin();
+        }
+        
+        // Initialize API methods display
+        updateApiMethods(false);
+    </script>
+</body>
+</html>
+

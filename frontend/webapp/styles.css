@@ -1,0 +1,628 @@
+/* Context-Driven Profiles and Identity Management API - Styles */
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+    color: #333;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Header */
+.header {
+    background-color: #f5f5f5;
+    padding: 15px 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.header h1 {
+    font-size: 20px;
+    color: #333;
+    margin: 0;
+}
+
+/* Main Container */
+.main-container {
+    display: flex;
+    height: calc(100vh - 60px);
+    overflow: hidden;
+}
+
+/* Profile View Layout - Four columns (API Methods, UI 70%, Search 30%, API Log) */
+.main-container.profile-view-layout {
+    display: flex;
+    height: calc(100vh - 60px);
+    overflow: hidden;
+}
+
+/* Reorder columns in profile view: API Methods, UI, Search, API Log */
+.main-container.profile-view-layout .api-block {
+    order: 1;
+}
+
+.main-container.profile-view-layout .ui-block {
+    order: 2;
+}
+
+.main-container.profile-view-layout .search-column {
+    order: 3;
+}
+
+.main-container.profile-view-layout .log-block {
+    order: 4;
+}
+
+/* Left Block - API Methods */
+.api-block {
+    width: 300px;
+    padding: 20px;
+    border-right: 1px solid #ddd;
+    background-color: #f9f9f9;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 20px;
+}
+
+.api-block h2 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+}
+
+.api-method {
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    background-color: #fff;
+}
+
+.api-method h3 {
+    font-size: 12px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.api-method p {
+    font-size: 10px;
+    color: #666;
+    margin-bottom: 3px;
+}
+
+.method-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    background-color: #333;
+    color: #fff;
+    border-radius: 3px;
+    font-size: 8px;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+/* Middle Block - User Interface */
+.ui-block {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 20px;
+}
+
+/* Profile View Layout - Reduced width for search column */
+.ui-block.profile-view {
+    flex: 0.7; /* Reduced from flex: 1 to 70% width */
+    max-width: 70%; /* Ensure it doesn't exceed 70% */
+}
+
+/* Search Column - Takes remaining 30% space */
+.search-column {
+    flex: 0.3; /* Takes 30% of the remaining space */
+    min-width: 0;
+    padding: 20px;
+    border-left: 1px solid #ddd;
+    background-color: #f9f9f9;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 20px;
+}
+
+.search-column h2 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+}
+
+.search-column h4 {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+.search-result-item {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    background-color: #fff;
+    margin-bottom: 10px;
+}
+
+.search-result-item h4 {
+    font-size: 12px;
+    color: #333;
+    margin-bottom: 5px;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.search-result-item p {
+    font-size: 10px;
+    color: #666;
+    margin-bottom: 3px;
+}
+
+.search-result-item .action-buttons {
+    margin-top: 8px;
+}
+
+/* Tag Badge Styles */
+.tag-badge {
+    display: inline-block;
+    background-color: #e3f2fd;
+    color: #1976d2;
+    padding: 2px 6px;
+    border-radius: 12px;
+    font-size: 9px;
+    font-weight: 500;
+    margin-right: 4px;
+    margin-bottom: 2px;
+    border: 1px solid #bbdefb;
+}
+
+.no-tags {
+    color: #999;
+    font-style: italic;
+    font-size: 9px;
+}
+
+.ui-block h2 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+}
+
+.form-container {
+    max-width: 600px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: #333;
+    font-weight: bold;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.form-group textarea {
+    height: 80px;
+    resize: vertical;
+}
+
+/* Request Actions Styling */
+.request-actions {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+}
+
+.request-actions h4 {
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 16px;
+}
+
+.action-buttons {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.action-buttons .btn {
+    flex: 1;
+    min-width: 120px;
+}
+
+.btn {
+    background-color: #f5f5f5;
+    color: #333;
+    border: 1px solid #ccc;
+    padding: 8px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn:hover {
+    background-color: #e9e9e9;
+}
+
+.btn-small {
+    padding: 4px 8px;
+    font-size: 11px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+
+.links {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.link {
+    color: #333;
+    text-decoration: underline;
+    cursor: pointer;
+    margin: 0 10px;
+    font-size: 12px;
+}
+
+.error {
+    color: #721c24;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 8px 12px;
+    border-radius: 3px;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.hidden {
+    display: none;
+}
+
+.profile-info {
+    text-align: left;
+    padding: 0;
+    margin-top: 0;
+    position: relative;
+}
+
+.profile-info h3 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.profile-info p {
+    margin-bottom: 5px;
+    color: #666;
+    font-size: 12px;
+}
+
+.profile-info strong {
+    color: #333;
+}
+
+.profile-info .links {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+}
+
+.profile-info ul {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.profile-info li {
+    margin-bottom: 5px;
+    font-size: 12px;
+}
+
+.profile-info li a {
+    color: #333;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.search-section {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+.search-section input {
+    width: 200px;
+    padding: 5px 8px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.form-section {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+.form-section h4 {
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 10px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 11px;
+    color: #666;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    max-width: 300px;
+    padding: 5px 8px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.form-group textarea {
+    height: 60px;
+    resize: vertical;
+}
+
+.form-group input[type="checkbox"] {
+    width: auto;
+    margin-right: 5px;
+}
+
+.action-buttons {
+    margin-top: 10px;
+}
+
+.action-buttons .btn {
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+
+.list-item {
+    padding: 8px;
+    border: 1px solid #ddd;
+    margin-bottom: 5px;
+    border-radius: 3px;
+    background: #f9f9f9;
+}
+
+.list-item h5 {
+    margin: 0 0 5px 0;
+    font-size: 12px;
+    color: #333;
+}
+
+.list-item p {
+    margin: 2px 0;
+    font-size: 11px;
+    color: #666;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.status-pending { background: #fff3cd; color: #856404; }
+.status-accepted { background: #d4edda; color: #155724; }
+.status-rejected { background: #f8d7da; color: #721c24; }
+.status-blocked { background: #f5c6cb; color: #721c24; }
+.status-active { background: #d1ecf1; color: #0c5460; }
+
+/* Filter tabs active state */
+.filter-tabs .btn.active {
+    background-color: #333;
+    color: #fff;
+}
+.status-completed { background: #d4edda; color: #155724; }
+.status-denied { background: #f8d7da; color: #721c24; }
+
+.filter-tabs {
+    margin-bottom: 10px;
+}
+
+.filter-tabs .btn {
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+
+/* Right Block - API Log */
+.log-block {
+    width: 350px;
+    padding: 20px;
+    border-left: 1px solid #ddd;
+    background-color: #f9f9f9;
+    overflow-y: auto;
+    height: 100%;
+    padding-bottom: 20px;
+}
+
+.log-block h2 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+}
+
+.log-entry {
+    margin-bottom: 10px;
+    padding: 8px;
+    border-radius: 3px;
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+.log-method {
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.log-body {
+    font-size: 8px;
+    color: #666;
+    margin-top: 3px;
+    word-break: break-all;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        overflow: auto;
+    }
+    
+    .main-container {
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+    }
+    
+    .api-block, .ui-block, .log-block {
+        width: 100%;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    
+    .log-block {
+        height: 300px;
+    }
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: white;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #ddd;
+    background-color: #f5f5f5;
+}
+
+.modal-title {
+    font-size: 16px;
+    color: #333;
+    margin: 0;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #666;
+    padding: 0;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    color: #333;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-body p {
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.modal-body strong {
+    color: #333;
+}
+

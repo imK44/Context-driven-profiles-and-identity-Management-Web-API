@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Context-Driven Profiles and Identity Management API</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="header">
+        <h1>Context-Driven Profiles and Identity Management API</h1>
+    </div>
+
+    <div class="main-container">
+        <!-- Left Block - API Methods -->
+        <div class="api-block">
+            <h2>API Methods</h2>
+            <div id="apiMethodsContainer">
+                <!-- API methods will be dynamically loaded here -->
+            </div>
+        </div>
+
+        <!-- Middle Block - User Interface -->
+        <div class="ui-block">
+            <h2>User Interface</h2>
+            
+            <div class="form-container">
+                <!-- Login Form -->
+                <div id="loginForm">
+                    <div class="form-group">
+                        <label>Username:</label>
+                        <input type="text" id="loginUsername" placeholder="Enter your username">
+                    </div>
+                    <div class="form-group">
+                        <label>Password:</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password">
+                    </div>
+                    <div class="form-group">
+                        <button class="btn" onclick="login()">Login</button>
+                    </div>
+                    <div class="links">
+                        <a class="link" onclick="showRegister()">register</a>
+                        <a class="link" onclick="showLogin()">login</a>
+                    </div>
+                    <div id="loginError" class="error hidden"></div>
+                </div>
+
+                <!-- Register Form -->
+                <div id="registerForm" class="hidden">
+                    <div class="form-group">
+                        <label>Username:</label>
+                        <input type="text" id="registerUsername" placeholder="Choose a username">
+                    </div>
+                    <div class="form-group">
+                        <label>Password:</label>
+                        <input type="password" id="registerPassword" placeholder="Choose a password">
+                    </div>
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" id="registerEmail" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <button class="btn" onclick="register()">Register</button>
+                    </div>
+                    <div class="links">
+                        <a class="link" onclick="showLogin()">login</a>
+                        <a class="link" onclick="showRegister()">register</a>
+                    </div>
+                    <div id="registerError" class="error hidden"></div>
+                </div>
+
+                <!-- Dashboard -->
+                <div id="dashboard" class="hidden">
+                    <div id="profileInfo" class="profile-info">
+                        <!-- Profile information will be loaded here -->
+                    </div>
+                    
+                    <div class="links">
+                        <a class="link" onclick="logout()">logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Block - API Log -->
+        <div class="log-block">
+            <h2>API Log - Live Requests</h2>
+            <div id="apiLog">
+                <div class="log-entry">
+                    <span class="log-method">[INFO]</span> Ready to track API calls...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load JavaScript Modules -->
+    <script src="js/api-utils.js"></script>
+    <script src="js/ui-utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profiles.js"></script>
+    <script src="js/connections.js"></script>
+    <script src="js/visibility.js"></script>
+    <script src="js/information-requests.js"></script>
+    <script src="js/search.js"></script>
+
+    <!-- Initialize Application -->
+    <script>
+        // Initialize the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize authentication
+            window.AUTH.initAuth();
+            
+            // Initialize API methods display
+            window.UI_UTILS.updateApiMethods(false);
+        });
+    </script>
+</body>
+</html>
+
