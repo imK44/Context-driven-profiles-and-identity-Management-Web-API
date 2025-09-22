@@ -1,0 +1,80 @@
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+env/
+
+# Python distribution/build artifacts
+build/
+dist/
+.eggs/
+*.egg-info/
+*.egg
+pip-wheel-metadata/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache/
+.pytest_cache/
+coverage.xml
+
+# Type checkers / linters
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.pytype/
+
+# Django specific
+*.log
+logs/
+local_settings.py
+staticfiles/
+
+# SQLite databases
+*.sqlite3
+
+# Environment variables / secrets
+.env
+.env.*
+*.env
+*.secret
+secrets.*
+.python-version
+
+# IDE/editor settings
+.vscode/
+.idea/
+*.iml
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Frontend / web
+node_modules/
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+# Common build output
+frontend/**/dist/
+frontend/**/build/
+
+# Misc
+*.swp
+*.swo
